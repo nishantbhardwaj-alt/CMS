@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)file:///C:/Users/22974/Downloads/Category_Management_System.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Category Management System</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; font-family: 'Calibri', Arial, sans-serif; background: #f0f2f7; }
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-bottom: 2px solid #d0d7e3;
+  padding: 0 24px;
+  height: 50px;
+  gap: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 9999;
+  flex-shrink: 0;
+}
+
+.nav-logo {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1a6ef5;
+  letter-spacing: -0.3px;
+  margin-right: 20px;
+  white-space: nowrap;
+}
+
+.nav-tab {
+  padding: 0 20px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-family: 'Calibri', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+  display: flex;
+  align-items: center;
+}
+
+.nav-tab:hover { color: #111827; }
+.nav-tab.active { color: #1a6ef5; border-bottom-color: #1a6ef5; }
+
+.dash-container {
+  position: fixed;
+  top: 50px;
+  left: 0; right: 0; bottom: 0;
+  overflow: hidden;
+}
+
+.dash-panel {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.dash-panel.active {
+  display: block;
+}
+
+.dash-panel iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-logo">⚡ Category Management System</div>
+  <button class="nav-tab active" onclick="switchDash(&#39;region&#39;)" id="btn-region">Region-Wise Performance</button>
+<button class="nav-tab" onclick="switchDash(&#39;channel&#39;)" id="btn-channel">Channel Analytics</button>
+<button class="nav-tab" onclick="switchDash(&#39;kpi&#39;)" id="btn-kpi">KPI Dashboard</button>
+<button class="nav-tab" onclick="switchDash(&#39;c2b&#39;)" id="btn-c2b">C2B Metrics</button>
+
+</nav>
+
+<div class="dash-container">
+  <div class="dash-panel active" id="panel-region">
+  <iframe frameborder="0" allowfullscreen="" src="./Category Management System_files/saved_resource.html"></iframe>
+</div>
+<div class="dash-panel" id="panel-channel">
+  <iframe frameborder="0" allowfullscreen="" src="./Category Management System_files/saved_resource(1).html"></iframe>
+</div>
+<div class="dash-panel" id="panel-kpi">
+  <iframe frameborder="0" allowfullscreen="" src="./Category Management System_files/saved_resource(2).html"></iframe>
+</div>
+<div class="dash-panel" id="panel-c2b">
+  <iframe frameborder="0" allowfullscreen="" src="./Category Management System_files/saved_resource(3).html"></iframe>
+</div>
+
+</div>
+
+<script>
+function switchDash(key) {
+  document.querySelectorAll('.nav-tab').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.dash-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById('btn-' + key).classList.add('active');
+  document.getElementById('panel-' + key).classList.add('active');
+}
+</script>
+
+
+</body></html>
